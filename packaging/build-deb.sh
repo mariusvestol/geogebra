@@ -84,7 +84,7 @@ mkdir -p "$PACKAGE_DIR/usr/share/pixmaps"
 # Copy application files (bin and lib)
 cp -r "${GGD_SRC_SHADOW}/desktop/build/install/desktop"/* "$PACKAGE_DIR/opt/geogebra-discovery/"
 
-cp "$SRC_DIR/flatpak/gd-512.png" "$PACKAGE_DIR/usr/share/pixmaps/geogebra-discovery.png" 2>/dev/null || true
+install -m 644 "$SRC_DIR/flatpak/gd-512.png" "$PACKAGE_DIR/usr/share/pixmaps/geogebra-discovery.png"
 
 # Remove the Windows batch script from the Linux package
 rm -f "$PACKAGE_DIR/opt/geogebra-discovery/bin/desktop.bat"
@@ -128,6 +128,7 @@ Name=GeoGebra Discovery
 Comment=An experimental version of GeoGebra
 Exec=/usr/bin/geogebra-discovery %F
 Icon=geogebra-discovery
+StartupWMClass=org-geogebra-desktop-GeoGebra3D
 Terminal=false
 Type=Application
 Categories=Education;Math;
