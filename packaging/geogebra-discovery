@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+
+# Java/Swing can keep a dead key active across CAS cells when using IBus XIM.
+# Leave other input methods alone.
+if [ "${XMODIFIERS:-}" = "@im=ibus" ]; then
+    export XMODIFIERS=""
+fi
+
+bin_dir=$(dirname "$(readlink -f "$0")")
+exec "$bin_dir/desktop" "$@"

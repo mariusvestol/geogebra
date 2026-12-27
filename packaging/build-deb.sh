@@ -107,7 +107,8 @@ done
 # Ensure execution permissions for the main runner script
 chmod +x "$PACKAGE_DIR/opt/geogebra-discovery/bin/desktop"
 
-ln -s "/opt/geogebra-discovery/bin/desktop" "$PACKAGE_DIR/usr/bin/geogebra-discovery"
+install -m 755 "$SRC_DIR/packaging/geogebra-discovery" "$PACKAGE_DIR/opt/geogebra-discovery/bin/geogebra-discovery"
+ln -s "../../opt/geogebra-discovery/bin/geogebra-discovery" "$PACKAGE_DIR/usr/bin/geogebra-discovery"
 
 cat > "$PACKAGE_DIR/DEBIAN/control" <<EOF
 Package: geogebra-discovery

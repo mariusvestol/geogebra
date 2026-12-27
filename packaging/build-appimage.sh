@@ -109,7 +109,8 @@ done
 # Ensure execution permissions for the main runner script
 chmod +x "$PACKAGE_DIR/opt/geogebra-discovery/bin/desktop"
 
-ln -s "/opt/geogebra-discovery/bin/desktop" "$PACKAGE_DIR/usr/bin/geogebra-discovery"
+install -m 755 "$SRC_DIR/packaging/geogebra-discovery" "$PACKAGE_DIR/opt/geogebra-discovery/bin/geogebra-discovery"
+ln -s "../../opt/geogebra-discovery/bin/geogebra-discovery" "$PACKAGE_DIR/usr/bin/geogebra-discovery"
 
 cat << 'EOF' > "$PACKAGE_DIR/usr/share/applications/geogebra-discovery.desktop"
 [Desktop Entry]
@@ -137,7 +138,7 @@ HERE=$(dirname "$(readlink -f "$0")")
 export JAVA_HOME="$HERE/opt/geogebra-discovery/jre"
 export PATH="$JAVA_HOME/bin:$PATH"
 
-exec "$HERE/opt/geogebra-discovery/bin/desktop" "$@"
+exec "$HERE/usr/bin/geogebra-discovery" "$@"
 EOF
 chmod +x "$PACKAGE_DIR/AppRun"
 
