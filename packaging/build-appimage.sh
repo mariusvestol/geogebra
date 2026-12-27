@@ -138,6 +138,8 @@ HERE=$(dirname "$(readlink -f "$0")")
 
 export JAVA_HOME="$HERE/opt/geogebra-discovery/jre"
 export PATH="$JAVA_HOME/bin:$PATH"
+# JavaFX 11's Swing bridge uses SunToolkit for the sign-in dialog on the bundled JRE 17.
+export DESKTOP_OPTS="${DESKTOP_OPTS:+$DESKTOP_OPTS }--add-exports=java.desktop/sun.awt=ALL-UNNAMED"
 
 exec "$HERE/usr/bin/geogebra-discovery" "$@"
 EOF
