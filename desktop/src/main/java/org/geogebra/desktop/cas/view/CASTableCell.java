@@ -139,6 +139,7 @@ public abstract class CASTableCell extends JPanel {
 		// set input panel
 		// #5119
 		String input = cellValue.getInput(StringTemplate.numericDefault);
+		inputPanel.setMathMode(!cellValue.isUseAsText());
 		inputPanel.setInput(input);
 		if (cellValue.isUseAsText()) {
 			inputPanel.setCommentColor(

@@ -8,7 +8,6 @@ import javax.swing.BorderFactory;
 import javax.swing.JPanel;
 
 import org.geogebra.desktop.gui.inputfield.AutoCompleteTextFieldD;
-import org.geogebra.desktop.gui.inputfield.KeyNavigation;
 import org.geogebra.desktop.main.AppD;
 
 /**
@@ -18,7 +17,7 @@ public class CASInputPanel extends JPanel {
 
 	private static final long serialVersionUID = 1L;
 
-	private AutoCompleteTextFieldD inputArea;
+	private final CASInputField inputArea;
 
 	private AppD app;
 
@@ -33,11 +32,7 @@ public class CASInputPanel extends JPanel {
 
 		setLayout(new BorderLayout(0, 0));
 
-		// use autocomplete text field from input bar
-		// but ignore Escape, Up, Down keys
-		inputArea = new AutoCompleteTextFieldD(1, app, KeyNavigation.IGNORE,
-				true);
-		inputArea.setCASInput(true);
+		inputArea = new CASInputField(app);
 		inputArea.setAutoComplete(true);
 		inputArea.setShowSymbolTableIcon(true);
 		inputArea.setBorder(BorderFactory.createEmptyBorder());
@@ -50,6 +45,10 @@ public class CASInputPanel extends JPanel {
 	 */
 	public void setInput(String inValue) {
 		inputArea.setText(inValue);
+	}
+
+	void setMathMode(boolean mathMode) {
+		inputArea.setMathMode(mathMode);
 	}
 
 	/**

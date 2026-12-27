@@ -415,14 +415,6 @@ public class MyTextFieldD extends JTextField
 			caretPos = pos;
 		}
 
-		// get the bracket positions
-		String text2 = StringUtil.ignoreIndices(text);
-		int[] brkPos = org.geogebra.common.gui.inputfield.MyTextField
-				.getBracketPositions(text2, caret);
-		int wrong = StringUtil.checkBracketsBackward(text2);
-		int bracket1pos = brkPos[0];
-		int bracket2pos = brkPos[1];
-
 		// ===============================================================
 		// perform custom drawing
 		//
@@ -434,46 +426,9 @@ public class MyTextFieldD extends JTextField
 		g2.setColor(Color.WHITE);
 		g2.fillRect(insets.left, insets.top, width, height);
 
-		// set the text for checking labels
-		if (ip != null && isColoringLabels) {
-			ip.setText(text);
-		}
-
-		// redraw the text using color
-		boolean textMode = false;
+		Color[] colors = getInputColors(text);
 		for (int i = 0; i < text.length(); i++) {
-
-			GColor fg = null;
-
-			// determine the color
-			if (text.charAt(i) == '\"') {
-				textMode = !textMode;
-			}
-			if (i == wrong)
-			 {
-				fg = COLOR_UNMATCHED; // unmatched bracket
-			}
-			if (i == bracket1pos || i == bracket2pos) {
-				if (bracket2pos > -1) {
-					fg = COLOR_MATCHED; // matched bracket
-				} else {
-					fg = COLOR_UNMATCHED; // unmatched bracket
-				}
-			}
-
-			if (fg == null) {
-				if (textMode || text.charAt(i) == '\"') {
-					fg = GeoGebraColorConstants.INPUT_TEXT_COLOR;
-				} else if (ip != null && isColoringLabels) {
-					fg = ip.getColor(i);
-					// g2.setColor(GColorD.getAwtColor(ip.getColor(i)));
-				} else {
-					fg = GeoGebraColorConstants.INPUT_DEFAULT_COLOR;
-				}
-			}
-			if (fg != null) {
-				g2.setColor(GColorD.getAwtColor(fg));
-			}
+			g2.setColor(colors[i]);
 			// now draw the text
 			drawText(text.charAt(i) + "", i >= selStart && i < selEnd);
 
@@ -497,6 +452,56 @@ public class MyTextFieldD extends JTextField
 			g2.setPaintMode();
 		}
 
+	}
+
+	/** Shared syntax colors for the standard text and raised CAS layouts. */
+	protected Color[] getInputColors(String text) {
+		// get the bracket positions
+		String text2 = StringUtil.ignoreIndices(text);
+		int[] brkPos = org.geogebra.common.gui.inputfield.MyTextField
+				.getBracketPositions(text2, getCaretPosition());
+		int wrong = StringUtil.checkBracketsBackward(text2);
+		int bracket1pos = brkPos[0];
+		int bracket2pos = brkPos[1];
+
+		// set the text for checking labels
+		if (ip != null && isColoringLabels) {
+			ip.setText(text);
+		}
+
+		Color[] colors = new Color[text.length()];
+		boolean textMode = false;
+		for (int i = 0; i < text.length(); i++) {
+
+			GColor fg = null;
+
+			// determine the color
+			if (text.charAt(i) == '\"') {
+				textMode = !textMode;
+			}
+			if (i == wrong) {
+				fg = COLOR_UNMATCHED; // unmatched bracket
+			}
+			if (i == bracket1pos || i == bracket2pos) {
+				if (bracket2pos > -1) {
+					fg = COLOR_MATCHED; // matched bracket
+				} else {
+					fg = COLOR_UNMATCHED; // unmatched bracket
+				}
+			}
+
+			if (fg == null) {
+				if (textMode || text.charAt(i) == '\"') {
+					fg = GeoGebraColorConstants.INPUT_TEXT_COLOR;
+				} else if (ip != null && isColoringLabels) {
+					fg = ip.getColor(i);
+				} else {
+					fg = GeoGebraColorConstants.INPUT_DEFAULT_COLOR;
+				}
+			}
+			colors[i] = GColorD.getAwtColor(fg);
+		}
+		return colors;
 	}
 
 	private float getLength(String text) {
